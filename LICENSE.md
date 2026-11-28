@@ -4,8 +4,8 @@ This repository contains separate works; there is no blanket license for third-p
 
 | Files | License |
 |---|---|
-| `mods/themebridge.wh.cpp` and its guide | [GPL-3.0-only](licenses/GPL-3.0-only.txt) |
-| `mods/rnote-no-black-border.wh.cpp`, its guide, and root documentation | [MIT](licenses/MIT.txt) |
+| `mods/themebridge/` (source and guide) | [GPL-3.0-only](licenses/GPL-3.0-only.txt) |
+| `mods/rnote-no-black-border/` (source and guide), root documentation, and shared files | [MIT](licenses/MIT.txt) |
 
 ## Theme Bridge provenance
 

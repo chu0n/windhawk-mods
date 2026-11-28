@@ -1,0 +1,26 @@
+name: Validate mods
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: read-all
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check embedded READMEs are in sync
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/sync-readmes.ps1 -Check
+
+      - name: Install Windhawk (provides windhawk-cli.exe)
+        run: winget install -e --id RamenSoftware.Windhawk --silent --accept-package-agreements --accept-source-agreements
+
+      - name: Strict-validate every mod source
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/check.ps1

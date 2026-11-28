@@ -1,22 +1,25 @@
-# Maintaining the mods
+# Maintaining these mods
 
-Each `mods/<id>.wh.cpp` is self-contained. Keep the filename, `@id`, settings keys, and process scope stable unless a compatibility change is intentional. Keep the embedded Windhawk README in step with the public guide. Use absolute GitHub links there; Windhawk permits images from `raw.githubusercontent.com` and `i.imgur.com`.
+Each mod lives in its own folder under `mods/<id>/`: the source `<id>.wh.cpp`, the public `README.md` (which gets embedded into the mod's `==WindhawkModReadme==` block), and any mod-specific notes in `mods/<id>/MAINTAINING.md`. Shared tooling is in `scripts/`, and CI (`.github/workflows/validate.yml`) runs the same checks on every push and PR.
 
-## Validate changes
+A few things stay stable on purpose: the filename, the `@id`, the settings keys, and which processes a mod targets. Don't change them unless a compatibility break is intentional — saved user settings and Windhawk's process targeting both depend on them.
 
-- Compile the exact source under test in Windhawk for every declared architecture. Confirm the expected mod build actually loaded. A successful compile does not prove a visual change.
-- For Theme Bridge, keep the same window open through enable, relevant settings changes, reapply, and disable. Check classic controls, file dialogs, NSIS duplicates, Control Panel, captions, and Explorer. Check a light theme and high contrast for unintended changes. Test Winver by reopening its dialog.
-- For GTK, restart the app between states. Check resize, maximize, dialogs, and canvas bounds. Exercise both GTK DLL families when changing loader or CSS-provider code.
-- Report regressions with the OS build, target app, reproduction steps, and redacted before/after captures. Do not post private paths, dumps, registry exports, or third-party artwork.
+Keep the embedded README in the source in step with the public guide: run `pwsh scripts/sync-readmes.ps1` to embed, or add `-Check` to just verify. The embedded copy must use absolute GitHub links (the script rewrites relative ones for you), and Windhawk only allows images from `raw.githubusercontent.com` and `i.imgur.com`.
 
-## Lifecycle constraints
+## Adding a new mod
 
-- Repaint native surfaces asynchronously in the owning process. Do not broadcast a synthetic theme change. Repaint cannot rebuild an application-owned cache.
-- Apply and restore Explorer XAML properties on the owning UI thread. Restore only values still owned by Bridge; yield to recognized competing XAML consumers. Retain code and resources if a callback cannot be safely drained.
-- Finish pending hook operations before Windhawk's hook APIs expire. Do not reuse reclaimed trampolines on a retry. Keep the theme guard event-driven and separate from UI refresh.
-- DirectUI categories, XAML diagnostics endpoints, and Winver resource IDs are build-dependent. Preserve stock behavior when detection fails. Do not replace a live Winver bitmap without establishing ownership and lifetime.
-- GTK may load after mod activation. Keep registration and activation retry-safe; the CSS provider belongs to the target process until exit.
+1. Create `mods/<mod-id>/` and put the mod in `mods/<mod-id>/<mod-id>.wh.cpp`. The [official authoring guide](https://github.com/ramensoftware/windhawk/wiki/Creating-a-new-mod) has the details: `@id` may only contain `0-9`, `a-z`, and `-`, and it must match the filename.
+2. Write the guide as `mods/<mod-id>/README.md`, then run the sync script to embed it in the source.
+3. Put anything mod-specific — test checklist, lifecycle quirks — in `mods/<mod-id>/MAINTAINING.md`.
+4. Run `pwsh scripts/check.ps1` to strict-validate every mod's metadata and settings against the Windhawk CLI. CI does the same automatically.
+5. Keep experiments and build output out of the repo; what's published is source, guide, and notes.
 
-## Publishing
+## Checking changes
 
-This is an independent repository. For the official catalog, follow Windhawk's [authoring guide](https://github.com/ramensoftware/windhawk/wiki/Creating-a-new-mod) and [submission rules](https://github.com/ramensoftware/windhawk-mods#submitting-a-new-mod). Submit one mod source file per PR. Keep `@github` pointed at the submitting account and increase `@version` for official updates. No repository-wide release is required.
+- Compile the exact source you're testing in Windhawk for every architecture the mod declares, and confirm that build actually got loaded. A green compile alone doesn't prove anything changed visually.
+- Follow the per-mod checklist in `mods/<id>/MAINTAINING.md`.
+- When reporting a regression, include the OS build, the target app, steps to reproduce, and before/after captures — with private paths, dumps, registry exports, and third-party artwork redacted.
+
+## Publishing to the official catalog
+
+This repo is independent. To get a mod into the official catalog, follow Windhawk's [authoring guide](https://github.com/ramensoftware/windhawk/wiki/Creating-a-new-mod) and [submission rules](https://github.com/ramensoftware/windhawk-mods#submitting-a-new-mod). The catalog accepts a single file per PR (`mods/<mod-id>.wh.cpp`), so submit just the `.wh.cpp` out of `mods/<mod-id>/` — nothing else from this repo. Keep `@github` pointing at the submitting account, and bump `@version` for each official update. There's no repo-wide release process.

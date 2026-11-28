@@ -47,24 +47,24 @@
 /*
 # Windows Theme Bridge
 
-If a custom Windows theme leaves parts of Explorer or a dialog unreadable or mismatched, Theme Bridge can fix some of those surfaces. It does not install themes.
+Custom Windows themes sometimes leave parts of Explorer or a dialog looking wrong — unreadable text, mismatched colors, stale branding. Theme Bridge patches those surfaces. It doesn't install or change themes itself.
 
-## What it repairs
+## What it fixes
 
-- Known Explorer surfaces such as Home and Gallery. Bridge yields XAML ownership to recognized competing mods, including Explorer Styler.
-- Unreadable color pairs in classic controls, supported installer dialogs, common file dialog footers, and selected Control Panel surfaces.
-- Classic window title bars, when enabled. Leave other caption-color mods off for the same windows.
-- Winver branding, with optional artwork supplied separately.
+- Known Explorer surfaces like Home and Gallery. If a recognized competing styling mod (such as Explorer Styler) owns a surface, Bridge leaves it alone.
+- Low-contrast color pairs in classic controls, supported installer dialogs, common file dialog footers, and some Control Panel pages.
+- Classic window title bars, if you turn that on. Don't run other caption-coloring mods on the same windows at the same time.
+- The Winver (About Windows) banner, if you point it at artwork.
 
 ## Install and use
 
-Follow the [installation guide](https://github.com/chu0n/windhawk-mods/blob/main/README.md#install-or-update) with [the mod source](https://github.com/chu0n/windhawk-mods/blob/main/mods/themebridge.wh.cpp). Windhawk lists the component settings. Keep the default process exclusions unless you are testing a specific compatibility issue.
+Follow the [installation guide](https://github.com/chu0n/windhawk-mods/blob/main/README.md#install-or-update) with [the mod source](https://github.com/chu0n/windhawk-mods/blob/main/mods/themebridge/themebridge.wh.cpp). Windhawk shows all the component settings in the UI — keep the default process exclusions unless you're chasing a specific compatibility issue.
 
-Bridge targets x86 and x64. ARM64 is not supported. Chromium and CEF hooks are experimental and off by default. Bridge leaves high contrast and app-owned palettes alone.
+Bridge builds for x86 and x64 (no ARM64). The Chromium and CEF hooks are experimental and off by default. High-contrast themes and app-owned palettes are left alone.
 
-Supported windows can update in place when you enable the mod, change its settings, or disable it. If a window still shows the old colors, reopen it. Always reopen Winver after changing its artwork.
+Open windows usually update in place when you enable the mod, change its settings, or disable it; if one doesn't, just reopen it. Always reopen Winver after changing its artwork.
 
-The optional theme guard under **Experiments** restores a `.theme` file you select when Windows resets the active theme. It listens for registry changes rather than polling. Disable it before intentionally switching themes.
+There's also an optional theme guard under **Experiments**: pick a `.theme` file and Bridge restores it if Windows resets your active theme. It watches the registry instead of polling, so leave it off if you switch themes on purpose.
 
 See [maintenance notes](https://github.com/chu0n/windhawk-mods/blob/main/MAINTAINING.md) and [licensing and attribution](https://github.com/chu0n/windhawk-mods/blob/main/LICENSE.md).
 */
