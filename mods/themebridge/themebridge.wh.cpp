@@ -40,7 +40,7 @@
 // DirectUI research: chip33; earlier UXTheme credit: rounk-ctrl (GitHub).
 // Caption design research: m417z and adzm/win32-darkmode (GitHub).
 // Artwork reference: niivu (DeviantArt; external assets, not redistributed).
-// References are categorized in CREDITS.md; they do not imply endorsement.
+// Research references and credits are listed in LICENSE.md; they do not imply endorsement.
 // This implementation contains no styling presets or generic styling engine.
 
 // ==WindhawkModReadme==
