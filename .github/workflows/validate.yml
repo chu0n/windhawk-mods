@@ -20,6 +20,8 @@ jobs:
 
       - name: Install Windhawk 2.0 alpha (provides windhawk-cli.exe)
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           # windhawk-cli.exe ships with Windhawk 2.0 alpha; winget only carries stable 1.x.
           $tag = (gh release list --repo ramensoftware/windhawk --limit 20 --json tagName,isPrerelease --jq '.[] | select(.isPrerelease) | .tagName') -split "`n" | Select-Object -First 1
