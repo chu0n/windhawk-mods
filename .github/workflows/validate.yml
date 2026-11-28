@@ -18,8 +18,19 @@ jobs:
         shell: pwsh
         run: pwsh -NoProfile -File scripts/sync-readmes.ps1 -Check
 
-      - name: Install Windhawk (provides windhawk-cli.exe)
-        run: winget install -e --id RamenSoftware.Windhawk --silent --accept-package-agreements --accept-source-agreements
+      - name: Install Windhawk 2.0 alpha (provides windhawk-cli.exe)
+        shell: pwsh
+        run: |
+          # windhawk-cli.exe ships with Windhawk 2.0 alpha; winget only carries stable 1.x.
+          $tag = (gh release list --repo ramensoftware/windhawk --limit 20 --json tagName,isPrerelease --jq '.[] | select(.isPrerelease) | .tagName') -split "`n" | Select-Object -First 1
+          if (-not $tag) { throw 'No Windhawk 2.0 alpha release found.' }
+          Write-Output "Installing Windhawk $tag"
+          gh release download $tag --repo ramensoftware/windhawk --pattern windhawk_setup.exe --dir "$env:TEMP"
+          Start-Process -FilePath "$env:TEMP\windhawk_setup.exe" -ArgumentList '/S' -Wait
+          $cli = "$env:ProgramFiles\Windhawk\windhawk-cli.exe"
+          $deadline = (Get-Date).AddMinutes(5)
+          while (-not (Test-Path -LiteralPath $cli) -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 5 }
+          if (-not (Test-Path -LiteralPath $cli)) { throw "windhawk-cli.exe not found after installing Windhawk $tag" }
 
       - name: Strict-validate every mod source
         shell: pwsh
